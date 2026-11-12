@@ -11,17 +11,9 @@ To build images, we invoke kolla's `kolla-build` tool, with config files and arg
    ```
    apt-get install python3-venv
    ```
-1. Create the virtualenv:
+1. Run the install script, which populates `src/kolla`, creates `.venv`, and installs kolla into it:
    ```
-   python3 -m venv .venv
-   ```
-1. Ensure the kolla version is present under `src/kolla`:
-   ```
-   git submodule update --init`
-   ```
-1. Finally, install into the venv:
-   ```
-   .venv/bin/pip install src/kolla
+   ./install.sh
    ```
 
 ## Configuration
@@ -71,16 +63,16 @@ Building with a clean repo will tag containers with: `ee83055`, from `git rev-pa
 
 If you push the containers, this will allow deploying them at a site for testing without overriding `latest` and so on.
 
-CI in github-actions is responsible for tagging containers with more human-readable names, such as `stable/2023.1`, `latest`, and so on.
+For release images, set the tag kolla-ansible expects, e.g. `BUILD_TAG=2026.1-ubuntu-noble ./run.sh --profile horizon`.
 
 
 ### Bypassing cache
 
-If you wish to force a rebuild of all parent images, you can do so by passing in the `--no-use-cache` flag:
+If you wish to force a rebuild of all parent images, you can do so by passing in the `--nocache` flag:
 
 ```
 # Force a rebuild of all parent images
-./run.sh python build.py --config-set horizon --no-use-cache
+./run.sh --profile horizon --nocache
 ```
 
 ### Automatically pushing images to a Docker Registry
