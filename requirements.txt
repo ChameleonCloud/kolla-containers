@@ -1,0 +1,6 @@
+# Python packages installed alongside kolla. kolla itself is installed by
+# install.sh, from KOLLA_SOURCE.
+
+# Docker SDK, used by kolla-build to drive the docker engine. kolla does
+# not declare it as a dependency.
+docker

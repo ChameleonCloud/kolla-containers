@@ -11,10 +11,36 @@ To build images, we invoke kolla's `kolla-build` tool, with config files and arg
    ```
    apt-get install python3-venv
    ```
-1. Run the install script, which populates `src/kolla`, creates `.venv`, and installs kolla into it:
+1. Run the install script, which creates `.venv` and installs kolla and the packages in `requirements.txt` into it:
    ```
    ./install.sh
    ```
+
+By default, kolla is installed from the tip of our fork's `chameleoncloud/2026.1` branch, so re-running `./install.sh` picks up new kolla commits. To see which commit is installed:
+
+```
+cat .venv/lib/python3*/site-packages/kolla-*.dist-info/direct_url.json
+```
+
+### Using a different kolla source
+
+Set `KOLLA_SOURCE` to install kolla from somewhere else. A path to a local checkout is installed editable, so your edits take effect without reinstalling; anything else is passed to pip as a requirement:
+
+```
+# a local checkout, e.g. while working on a kolla patch
+KOLLA_SOURCE=/path/to/kolla ./install.sh
+
+# a specific commit, branch, or fork
+KOLLA_SOURCE="kolla @ git+https://github.com/ChameleonCloud/kolla@<commit>" ./install.sh
+```
+
+Run `./install.sh` without `KOLLA_SOURCE` to go back to the default.
+
+### Other install settings
+
+- `requirements.txt` lists packages installed alongside kolla, such as the docker SDK.
+- `UPPER_CONSTRAINTS_FILE` overrides the constraints file (a URL or a path) that caps dependency versions. It defaults to OpenStack's upper constraints for 2026.1.
+- `build-constraints.txt` constrains packages used to build kolla from source.
 
 ## Configuration
 
