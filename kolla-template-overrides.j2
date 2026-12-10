@@ -67,6 +67,16 @@ RUN (mkdir -p /usr/lib/ipxe/aarch64 && cd /usr/lib/ipxe/aarch64 && unzip /opt/ip
 # Keystone
 ##########
 
+########
+# Manila
+########
+
+# Workaround for https://bugs.launchpad.net/cloud-archive/+bug/2157583
+{% block manila_nfs_ganesha_header %}
+RUN printf 'Package: libcephfs2 librados2\nPin: version 19.2.*\nPin-Priority: 1000\n' \
+    > /etc/apt/preferences.d/ceph
+{% endblock %}
+
 ##########
 # Neutron
 ##########
